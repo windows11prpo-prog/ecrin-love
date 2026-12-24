@@ -1,0 +1,9 @@
+{
+  "name": "ecrin-love",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ecrin'e özel romantik cevap sayfası",
+  "dependencies": {
+    "@netlify/functions": "^4.2.0"
+  }
+}

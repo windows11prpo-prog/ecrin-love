@@ -1,0 +1,712 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170817">
+<title>Ecrin'e Özel ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+:root{
+ --pink:#ff76a5;
+ --rose:#ff397c;
+ --green:#52ff91;
+}
+
+body{
+ min-height:100vh;
+ min-height:100svh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ overflow:hidden;
+ color:white;
+ font-family:'DM Sans',sans-serif;
+ background:
+ radial-gradient(ellipse at 50% 0%,#66203f 0%,transparent 50%),
+ radial-gradient(ellipse at 0% 100%,#42142f 0%,transparent 45%),
+ linear-gradient(145deg,#120714,#260d21,#170916);
+}
+
+#sky{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:0;
+}
+
+.ambient{
+ position:fixed;
+ width:350px;
+ height:350px;
+ border-radius:50%;
+ filter:blur(110px);
+ opacity:.25;
+ pointer-events:none;
+}
+
+.ambient.one{
+ background:#ff397c;
+ top:-180px;
+ left:-100px;
+}
+
+.ambient.two{
+ background:#a32c82;
+ bottom:-180px;
+ right:-100px;
+}
+
+.star{
+ position:absolute;
+ background:white;
+ border-radius:50%;
+ animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+ from{opacity:.1;transform:scale(.7)}
+ to{opacity:.9;transform:scale(1.5)}
+}
+
+.floating{
+ position:absolute;
+ bottom:-60px;
+ animation:floatUp linear forwards;
+ filter:drop-shadow(0 0 10px #ff6b9d);
+}
+
+@keyframes floatUp{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:.9}
+ 100%{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+
+.card{
+ position:relative;
+ z-index:2;
+ width:100%;
+ max-width:480px;
+ padding:40px 27px;
+ text-align:center;
+ overflow:hidden;
+ border:1px solid #ffffff25;
+ border-radius:30px;
+ background:linear-gradient(145deg,#ffffff19,#ffffff08);
+ backdrop-filter:blur(25px);
+ -webkit-backdrop-filter:blur(25px);
+ box-shadow:0 30px 100px #00000070,inset 0 1px 1px #ffffff25;
+ animation:appear .9s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(30px) scale(.95)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.eyebrow{
+ color:#ffb5cd;
+ letter-spacing:3px;
+ font-size:10px;
+ font-weight:800;
+ margin-bottom:25px;
+}
+
+.heart-container{
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:150px;
+ height:140px;
+ margin:0 auto 20px;
+}
+
+.heart-glow{
+ position:absolute;
+ width:120px;
+ height:120px;
+ background:#ff397c;
+ border-radius:50%;
+ filter:blur(55px);
+ opacity:.5;
+ animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+ to{transform:scale(1.3);opacity:.8}
+}
+
+.big-heart{
+ position:relative;
+ font-size:90px;
+ filter:drop-shadow(0 0 22px #ff5796);
+ animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 15%{transform:scale(1.15)}
+ 30%{transform:scale(1)}
+ 45%{transform:scale(1.17)}
+}
+
+h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(28px,7vw,38px);
+ line-height:1.4;
+ font-weight:500;
+ color:#fff0f5;
+}
+
+h1 span{
+ color:#ff9fbc;
+ font-style:italic;
+}
+
+.subtitle{
+ margin:16px auto 0;
+ max-width:340px;
+ color:#e0bfd0;
+ font-size:14px;
+ line-height:1.9;
+}
+
+.divider{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ margin:25px 0;
+ color:#ff9fbc;
+}
+
+.divider:before,.divider:after{
+ content:"";
+ width:65px;
+ height:1px;
+ background:linear-gradient(90deg,transparent,#ff86aa);
+}
+
+.divider:after{
+ transform:rotate(180deg);
+}
+
+.question{
+ font-family:'Playfair Display',serif;
+ font-size:21px;
+ color:#ffe2ec;
+}
+
+.buttons{
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:16px;
+ min-height:80px;
+ margin-top:22px;
+}
+
+button{
+ border:0;
+ border-radius:50px;
+ padding:16px 26px;
+ font-family:inherit;
+ font-size:14px;
+ font-weight:800;
+ cursor:pointer;
+ touch-action:manipulation;
+ transition:transform .3s,box-shadow .3s;
+}
+
+#yes{
+ position:relative;
+ z-index:5;
+ color:white;
+ background:linear-gradient(135deg,#ff397c,#ff77a1);
+ box-shadow:0 8px 30px #ff397c66;
+}
+
+#yes:hover{
+ box-shadow:0 10px 40px #ff397caa;
+}
+
+#no{
+ position:relative;
+ z-index:6;
+ color:#ffe0ec;
+ background:#ffffff14;
+ border:1px solid #ffffff35;
+}
+
+.footer{
+ margin-top:25px;
+ color:#bd91a7;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+.signature{
+ margin-top:13px;
+ color:#ff9fbc;
+ font-family:'Great Vibes',cursive;
+ font-size:29px;
+}
+
+/* SUCCESS */
+
+#success{
+ display:none;
+}
+
+.success-heart{
+ font-size:90px;
+ margin:10px 0 20px;
+ animation:heartbeat 1s infinite;
+ filter:drop-shadow(0 0 25px #52ff91);
+}
+
+.success-title{
+ font-family:'Great Vibes',cursive;
+ font-size:64px;
+ color:#ff9fbc;
+ margin-bottom:15px;
+}
+
+.ecrin-love{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(26px,7vw,40px);
+ font-weight:bold;
+ color:#65ff9b;
+ text-shadow:0 0 10px #00ff66,0 0 25px #00ff66,0 0 50px #00ff66;
+ animation:greenGlow 1.5s infinite alternate;
+}
+
+@keyframes greenGlow{
+ from{transform:scale(1);opacity:.8}
+ to{transform:scale(1.07);opacity:1}
+}
+
+.success-description{
+ color:#f3d5e1;
+ font-size:14px;
+ line-height:2;
+ margin-top:20px;
+}
+
+.success-message{
+ font-family:'Playfair Display',serif;
+ font-size:19px;
+ color:#ffe0ec;
+ margin-top:22px;
+}
+
+.success-signature{
+ font-family:'Great Vibes',cursive;
+ font-size:35px;
+ color:#65ff9b;
+ margin-top:20px;
+}
+
+#matrixRain{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:1;
+ pointer-events:none;
+ opacity:0;
+ transition:opacity 2s;
+}
+
+#confetti{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:10;
+}
+
+@media(max-width:480px){
+ .card{padding:35px 20px}
+ .big-heart{font-size:78px}
+ .success-title{font-size:55px}
+ button{padding:15px 21px}
+ .question{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+
+<div id="sky"></div>
+
+<canvas id="matrixRain"></canvas>
+<canvas id="confetti"></canvas>
+
+<div class="card" id="main">
+
+ <div class="eyebrow">✦ BİR KALPTEN DİĞERİNE ✦</div>
+
+ <div class="heart-container">
+  <div class="heart-glow"></div>
+  <div class="big-heart">❤️</div>
+ </div>
+
+ <h1>Sana söylemek<br><span>istediğim bir şey var...</span></h1>
+
+ <p class="subtitle">
+  Bazı insanlar hayatımıza girer ve
+  her şeyi güzelleştirir.
+  Sen de benim için öyle birisin Ecrin. 💌
+ </p>
+
+ <div class="divider">♥</div>
+
+ <p class="question">
+  Ecrin, benimle sevgili olur musun? 🥺
+ </p>
+
+ <div class="buttons">
+  <button id="yes" onclick="accept()">EVET ❤️</button>
+  <button id="no" onclick="reject()">HAYIR 💔</button>
+ </div>
+
+ <div class="footer">
+  BU SORU SADECE SANA ÖZEL
+ </div>
+
+ <div class="signature">
+  Sevgiyle... ❤️
+ </div>
+
+</div>
+
+<div class="card" id="success">
+
+ <div class="eyebrow">✦ ECRİN'E ÖZEL ✦</div>
+
+ <div class="success-heart">💚</div>
+
+ <div class="success-title">Ecrin...</div>
+
+ <div class="ecrin-love">
+  SENİ SEVİYORUM
+ </div>
+
+ <div class="divider">♥</div>
+
+ <p class="success-description">
+  Ecrin, milyarlarca insanın arasında
+  benim kalbim seni seçti.
+  <br><br>
+  Bana bu mutluluğu yaşattığın için
+  teşekkür ederim. 🥹
+ </p>
+
+ <div class="success-message">
+  İyi ki varsın, iyi ki sen... ❤️
+ </div>
+
+ <div class="success-signature">
+  Sonsuza kadar... 💚
+ </div>
+
+ <div style="font-size:42px;margin-top:20px">
+  🌹 💖 🧸
+ </div>
+
+</div>
+
+<script>
+
+let count=0;
+let scale=1;
+let answered=false;
+
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+
+async function sendAnswer(answer){
+
+ try{
+
+  const response=await fetch("/api/cevap",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({cevap:answer})
+  });
+
+  if(!response.ok){
+   throw new Error("Sunucu hatası");
+  }
+
+  return true;
+
+ }catch(error){
+
+  alert("Cevabın gönderilemedi. Tekrar deneyebilir misin?");
+  return false;
+
+ }
+
+}
+
+/* HAYIR */
+
+async function reject(){
+
+ if(answered)return;
+
+ count++;
+
+ if(!await sendAnswer("HAYIR"))return;
+
+ scale=Math.min(scale+.3,2.5);
+
+ yes.style.transform=`scale(${scale})`;
+
+ const messages=[
+  "Emin misin? 🥺",
+  "Bir daha düşün... 💗",
+  "Kalbimi kırma 💔",
+  "Son kararın mı? 😭",
+  "Lütfen EVET de! ❤️",
+  "Bir şans daha? 🥹"
+ ];
+
+ no.innerText=messages[Math.min(count-1,messages.length-1)];
+
+ if(count>=2){
+  no.style.position="fixed";
+  moveNo();
+ }
+
+}
+
+/* KAÇAN HAYIR */
+
+function moveNo(){
+
+ const margin=25;
+
+ const maxX=window.innerWidth-no.offsetWidth-margin;
+ const maxY=window.innerHeight-no.offsetHeight-margin;
+
+ no.style.left=Math.max(margin,Math.random()*maxX)+"px";
+ no.style.top=Math.max(margin,Math.random()*maxY)+"px";
+
+}
+
+/* EVET */
+
+async function accept(){
+
+ if(answered)return;
+
+ if(!await sendAnswer("EVET"))return;
+
+ answered=true;
+
+ document.getElementById("main").style.display="none";
+ document.getElementById("success").style.display="block";
+
+ startMatrix();
+ launchConfetti();
+
+ for(let i=0;i<120;i++){
+  setTimeout(createHeart,i*40);
+ }
+
+}
+
+/* KALPLER */
+
+function createHeart(){
+
+ const heart=document.createElement("div");
+
+ heart.className="floating";
+
+ const emojis=["❤️","💗","💕","💖","💘","🌹","💚","♥"];
+
+ heart.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=(15+Math.random()*30)+"px";
+ heart.style.animationDuration=(5+Math.random()*6)+"s";
+
+ document.getElementById("sky").appendChild(heart);
+
+ setTimeout(()=>heart.remove(),12000);
+
+}
+
+setInterval(createHeart,300);
+
+/* YILDIZLAR */
+
+for(let i=0;i<60;i++){
+
+ const star=document.createElement("div");
+
+ star.className="star";
+
+ const size=1+Math.random()*3;
+
+ star.style.width=size+"px";
+ star.style.height=size+"px";
+ star.style.left=Math.random()*100+"%";
+ star.style.top=Math.random()*100+"%";
+ star.style.animationDelay=Math.random()*3+"s";
+
+ document.getElementById("sky").appendChild(star);
+
+}
+
+/* MATRIX YAĞMURU */
+
+let matrixInterval;
+
+function startMatrix(){
+
+ const canvas=document.getElementById("matrixRain");
+ const ctx=canvas.getContext("2d");
+
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+
+ canvas.style.opacity="0.75";
+
+ const letters="01LOVE ECRIN ♥";
+ const fontSize=17;
+ const columns=Math.ceil(canvas.width/fontSize);
+ const drops=Array(columns).fill(1);
+
+ if(matrixInterval)clearInterval(matrixInterval);
+
+ matrixInterval=setInterval(()=>{
+
+  ctx.fillStyle="rgba(10,15,15,0.12)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.font="bold "+fontSize+"px monospace";
+  ctx.fillStyle="#42ff86";
+
+  for(let i=0;i<drops.length;i++){
+
+   const character=letters[
+    Math.floor(Math.random()*letters.length)
+   ];
+
+   ctx.fillText(
+    character,
+    i*fontSize,
+    drops[i]*fontSize
+   );
+
+   if(
+    drops[i]*fontSize>canvas.height &&
+    Math.random()>.975
+   ){
+    drops[i]=0;
+   }
+
+   drops[i]++;
+
+  }
+
+ },55);
+
+}
+
+/* KONFETİ */
+
+function launchConfetti(){
+
+ const canvas=document.getElementById("confetti");
+ const ctx=canvas.getContext("2d");
+
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+
+ const colors=["#52ff91","#ff477f","#ffb5ce","#ffffff","#ffdca8"];
+
+ const pieces=Array.from({length:180},()=>({
+  x:Math.random()*canvas.width,
+  y:-Math.random()*canvas.height,
+  size:3+Math.random()*7,
+  speed:2+Math.random()*5,
+  color:colors[Math.floor(Math.random()*colors.length)],
+  rotation:Math.random()*360
+ }));
+
+ let frames=0;
+
+ function animate(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  pieces.forEach(p=>{
+
+   p.y+=p.speed;
+   p.rotation+=3;
+   p.x+=Math.sin(p.y/30);
+
+   ctx.save();
+   ctx.translate(p.x,p.y);
+   ctx.rotate(p.rotation*Math.PI/180);
+   ctx.fillStyle=p.color;
+   ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+   ctx.restore();
+
+  });
+
+  frames++;
+
+  if(frames<350){
+   requestAnimationFrame(animate);
+  }else{
+   ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+
+ }
+
+ animate();
+
+}
+
+/* EKRAN BOYUTU */
+
+window.addEventListener("resize",()=>{
+
+ const matrix=document.getElementById("matrixRain");
+ const confetti=document.getElementById("confetti");
+
+ matrix.width=window.innerWidth;
+ matrix.height=window.innerHeight;
+
+ confetti.width=window.innerWidth;
+ confetti.height=window.innerHeight;
+
+});
+
+</script>
+
+</body>
+</html>

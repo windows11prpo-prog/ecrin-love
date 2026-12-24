@@ -1,0 +1,21 @@
+ECRIN LOVE - NETLIFY
+
+1. ZIP'i aç.
+2. İçindeki ecrin-love-netlify klasörünün dosyalarını GitHub'da yeni bir repository'ye yükle.
+   - public/index.html
+   - netlify/functions/cevap.js
+   - package.json
+   - netlify.toml
+   node_modules klasörü yükleme.
+3. Netlify'a gir: https://app.netlify.com/
+4. Add new site > Import an existing project > GitHub.
+5. Repository'yi seçip deploy et.
+6. Site yayınlanınca oluşan .netlify.app bağlantısını Ecrin'e gönderebilirsin.
+7. Cevapları görmek için Netlify'da Site configuration / Functions veya Functions
+   bölümünden "cevap" fonksiyonunun loglarını aç.
+
+NOT:
+- index.html içindeki fetch('/api/cevap') adresi aynen bırakıldı.
+- Bu kurulum Express server.js kullanmaz; Netlify Function cevap.js kullanır.
+- Netlify logları kalıcı bir veritabanı değildir. Kalıcı cevap geçmişi istersen ayrıca
+  bir veritabanı eklemek gerekir.
